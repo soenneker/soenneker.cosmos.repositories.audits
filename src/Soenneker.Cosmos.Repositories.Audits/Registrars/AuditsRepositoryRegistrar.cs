@@ -18,7 +18,6 @@ public static class AuditsRepositoryRegistrar
     /// <param name="services">Service collection that receives the registration.</param>
     /// <returns>The same service collection, so additional registrations can be chained.</returns>
     [System.Obsolete("AuditsRepository depends on scoped user context. Use AddAuditsRepositoryAsScoped instead.")]
-    [System.Diagnostics.CodeAnalysis.RequiresUnreferencedCode("Registers services that use reflection-based serialization.")]
     public static IServiceCollection AddAuditsRepositoryAsSingleton(this IServiceCollection services)
     {
         services.AddBackgroundQueueAsSingleton()
@@ -34,7 +33,6 @@ public static class AuditsRepositoryRegistrar
     /// </summary>
     /// <param name="services">Service collection that receives the registration.</param>
     /// <returns>The same service collection, so additional registrations can be chained.</returns>
-    [System.Diagnostics.CodeAnalysis.RequiresUnreferencedCode("Registers services that use reflection-based serialization.")]
     public static IServiceCollection AddAuditsRepositoryAsScoped(this IServiceCollection services)
     {
         services.AddBackgroundQueueAsSingleton()
