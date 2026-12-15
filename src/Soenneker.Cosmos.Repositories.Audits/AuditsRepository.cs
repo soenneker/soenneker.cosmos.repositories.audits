@@ -1,5 +1,7 @@
 ﻿using Soenneker.Cosmos.Repository.Dtos;
 using System;
+using System.Diagnostics.CodeAnalysis;
+using System.Text.Json.Serialization;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
@@ -27,9 +29,18 @@ public sealed class AuditsRepository : CosmosRepository<AuditDocument>, IAuditsR
     /// </summary>
     public override bool AuditEnabled => false;
 
+    [RequiresUnreferencedCode("Reflection serialization requires preserved document members. Supply a generated JsonSerializerContext instead.")]
+    [RequiresDynamicCode("Reflection serialization can require runtime code generation. Supply a generated JsonSerializerContext instead.")]
     public AuditsRepository(ICosmosContainerUtil cosmosContainerUtil, IConfiguration config, ILogger<AuditsRepository> logger, IUserContext userContext,
         IBackgroundQueue backgroundQueue, IMemoryStreamUtil memoryStreamUtil) : base(cosmosContainerUtil, config, logger, userContext, backgroundQueue,
         memoryStreamUtil)
+    {
+    }
+
+    public AuditsRepository(ICosmosContainerUtil cosmosContainerUtil, IConfiguration config, ILogger<AuditsRepository> logger, IUserContext userContext,
+        IBackgroundQueue backgroundQueue, IMemoryStreamUtil memoryStreamUtil,
+        JsonSerializerContext jsonContext)
+        : base(cosmosContainerUtil, config, logger, userContext, backgroundQueue, memoryStreamUtil, jsonContext)
     {
     }
 
