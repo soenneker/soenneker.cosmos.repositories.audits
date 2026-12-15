@@ -27,6 +27,8 @@ public sealed class AuditsRepository : CosmosRepository<AuditDocument>, IAuditsR
     /// </summary>
     public override bool AuditEnabled => false;
 
+    [System.Diagnostics.CodeAnalysis.RequiresDynamicCode("The default Cosmos serializer relies on reflection. Supply generated serialization metadata for trimming or Native AOT.")]
+    [System.Diagnostics.CodeAnalysis.RequiresUnreferencedCode("The default Cosmos serializer relies on reflection. Supply generated serialization metadata for trimming or Native AOT.")]
     public AuditsRepository(ICosmosContainerUtil cosmosContainerUtil, IConfiguration config, ILogger<AuditsRepository> logger, IUserContext userContext,
         IBackgroundQueue backgroundQueue, IMemoryStreamUtil memoryStreamUtil) : base(cosmosContainerUtil, config, logger, userContext, backgroundQueue,
         memoryStreamUtil)
